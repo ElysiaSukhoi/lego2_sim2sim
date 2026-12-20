@@ -1,0 +1,198 @@
+<mujoco model="mjlab scene">
+  <compiler angle="radian" meshdir="assets" />
+  <option timestep="0.005" impratio="10" integrator="implicitfast" cone="elliptic" iterations="10" ls_iterations="20" ccd_iterations="300">
+    <flag nativeccd="enable" />
+  </option>
+  <size nkey="1" />
+  <visual>
+    <global azimuth="135" elevation="-25" offwidth="1920" offheight="1080" />
+    <quality shadowsize="8192" />
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.6 0.6 0.6" specular="0 0 0" />
+    <scale forcewidth="0.25" contactwidth="0.4" contactheight="0.15" framelength="5" framewidth="0.3" />
+    <rgba haze="0.15 0.25 0.35 1" force="1 0 0 1" />
+  </visual>
+  <statistic meansize="0.03" />
+  <default>
+    <default class="robot/main">
+      <default class="robot/lego2">
+        <site size="0.01 0.005 0.005" group="5" rgba="1 0 0 1" />
+        <default class="robot/visual">
+          <geom type="mesh" contype="0" conaffinity="0" group="2" density="0" />
+        </default>
+        <default class="robot/collision">
+          <geom group="3" />
+        </default>
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material name="robot/body" />
+    <material name="robot/hip" rgba="0.5098 0.5098 0.5098 1" />
+    <material name="robot/leg" rgba="0.235 0.235 0.235 1" />
+    <material name="robot/lidar" rgba="0 0 0.545 1" />
+    <material name="robot/lidar_part" rgba="0.666 0.666 0.666 1" />
+    <material name="robot/wheel" rgba="1 0.5 0 1" />
+    <mesh name="robot/base_link" file="base_link.STL" />
+    <mesh name="robot/RF_hip" file="RF_hip.STL" />
+    <mesh name="robot/RF_thigh" file="RF_thigh.STL" />
+    <mesh name="robot/RF_calf" file="RF_calf.STL" />
+    <mesh name="robot/LF_hip" file="LF_hip.STL" />
+    <mesh name="robot/LF_thigh" file="LF_thigh.STL" />
+    <mesh name="robot/LF_calf" file="LF_calf.STL" />
+    <mesh name="robot/RH_hip" file="RH_hip.STL" />
+    <mesh name="robot/RH_thigh" file="RH_thigh.STL" />
+    <mesh name="robot/RH_calf" file="RH_calf.STL" />
+    <mesh name="robot/LH_hip" file="LH_hip.STL" />
+    <mesh name="robot/LH_thigh" file="LH_thigh.STL" />
+    <mesh name="robot/LH_calf" file="LH_calf.STL" />
+    <mesh name="robot/Lidar_Fixed_Link" file="Lidar_Fixed_Link.STL" />
+    <mesh name="robot/Lidar_part_Link" file="Lidar_part_Link.STL" />
+  </asset>
+  <worldbody>
+    <geom name="terrain" size="0 0 1" type="plane" />
+    <light name="ground_light" pos="0 0 3" dir="0 0 -1" />
+    <body name="robot/base" childclass="robot/lego2" pos="0 0 0.32">
+      <inertial pos="0 0 0" quat="0 0.707107 0 0.707107" mass="15.664" diaginertia="0.465197 0.37392 0.186321" />
+      <joint name="robot/floating_base_joint" type="free" />
+      <geom class="robot/visual" material="robot/body" mesh="robot/base_link" />
+      <geom name="robot/base_collision" class="robot/collision" size="0.25 0.163 0.0955" pos="0 0 0.0955" type="box" condim="1" solref="0.01" />
+      <geom class="robot/visual" material="robot/lidar" mesh="robot/Lidar_Fixed_Link" />
+      <geom class="robot/visual" material="robot/lidar_part" mesh="robot/Lidar_part_Link" />
+      <geom name="robot/lidar_collision" class="robot/collision" size="0.09 0.075" pos="0.322 0 0.21" type="cylinder" condim="1" solref="0.01" />
+      <site name="robot/imu" pos="0 0 0" />
+      <camera name="robot/tracking" pos="1.2 -1.5 0.5" quat="0.747598 0.575364 0.202331 0.262899" mode="trackcom" />
+      <camera name="robot/top" pos="-1.2 0 1.2" quat="0.653281 0.270598 -0.270598 -0.653281" mode="trackcom" />
+      <camera name="robot/side" pos="0 -1.5 0.4" quat="0.850651 0.525731 0 0" mode="trackcom" />
+      <camera name="robot/back" pos="-1.5 0 0.4" quat="0.601501 0.371748 -0.371748 -0.601501" mode="trackcom" />
+      <light pos="0 0 2" dir="0 0 -1" mode="trackcom" />
+      <body name="robot/RF_hip" pos="0.32608 -0.037129 0.069">
+        <inertial pos="0.00025738 -0.0801036 -0.000157234" quat="0.707107 0 0 0.707107" mass="1.25" diaginertia="0.0015625 0.00136719 0.00136719" />
+        <geom class="robot/visual" material="robot/hip" mesh="robot/RF_hip" />
+        <geom name="robot/RF_hip_collision" class="robot/collision" size="0.05 0.0375" pos="0 -0.0375 0" quat="0.707107 0.707107 0 0" type="cylinder" condim="1" solref="0.01" />
+        <body name="robot/RF_thigh" pos="0 -0.14885 0">
+          <inertial pos="0 0 0" quat="0.97949 -0.14328 0.0584464 0.12905" mass="2.928" diaginertia="0.0170751 0.0158671 0.0039292" />
+          <joint name="robot/RF_HFE" pos="0 0 0" axis="0 1 0" range="-1.57 1.57" actuatorfrcrange="-189 189" />
+          <geom class="robot/visual" material="robot/leg" mesh="robot/RF_thigh" />
+          <geom name="robot/RF_thigh_collision1" class="robot/collision" size="0.05 0.0375" pos="0 0.0372125 0" quat="0.707107 0.707107 0 0" type="cylinder" condim="1" solref="0.01" />
+          <geom name="robot/RF_thigh_collision2" class="robot/collision" size="0.16 0.025 0.036" pos="0 -0.025 -0.125" quat="0.670882 0 0.741564 0" type="box" condim="1" solref="0.01" />
+          <body name="robot/RF_calf" pos="0 0 -0.25">
+            <inertial pos="0 0 0" quat="0.72638 0.00910285 0.0453111 0.685737" mass="2.6" diaginertia="0.0159549 0.013266 0.00364467" />
+            <joint name="robot/RF_KFE" pos="0 0 0" axis="0 1 0" range="-2.618 -0.873" actuatorfrcrange="-189 189" />
+            <geom class="robot/visual" pos="0 -0.05 0" quat="1 0 0 0" material="robot/leg" mesh="robot/RF_calf" />
+            <geom name="robot/RF_calf_collision1" class="robot/collision" size="0.13 0.0115 0.025" pos="0 -0.025 -0.125" quat="0.707107 0 0.707107 0" type="box" condim="1" solref="0.01" />
+            <geom name="robot/RF_calf_collision2" class="robot/collision" size="0.066 0.0275" pos="0 -0.0275 -0.26" quat="0.707107 0.707107 0 0" type="cylinder" condim="1" solref="0.01" />
+            <body name="robot/RF_FOOT" pos="0 0 -0.25">
+              <inertial pos="0 -0.062 0" quat="0.707107 0 0 0.707107" mass="1.6" diaginertia="0.01058 0.00565053 0.00565053" />
+              <joint name="robot/RF_Wheel" pos="0 0 0" axis="0 1 0" actuatorfrcrange="-66 66" />
+              <geom class="robot/visual" size="0.115 0.026" pos="0 -0.062 0" quat="0.707107 0.707107 0 0" type="cylinder" material="robot/wheel" />
+              <geom name="robot/RF_foot_collision" class="robot/collision" size="0.115 0.026" pos="0 -0.062 0" quat="0.707107 0.707107 0 0" type="cylinder" condim="6" priority="1" friction="0.4 0.005 0.0005" solref="0.01" material="robot/wheel" />
+              <site name="robot/RF" pos="0 -0.062 0" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="robot/LF_hip" pos="0.32608 0.039271 0.069">
+        <inertial pos="0.00025738 0.080104 0.00015723" quat="0.707107 0 0 0.707107" mass="1.25" diaginertia="0.0015625 0.00136719 0.00136719" />
+        <geom class="robot/visual" material="robot/hip" mesh="robot/LF_hip" />
+        <geom name="robot/LF_hip_collision" class="robot/collision" size="0.05 0.0375" pos="0 0.0375 0" quat="0.707107 0.707107 0 0" type="cylinder" condim="1" solref="0.01" />
+        <body name="robot/LF_thigh" pos="0 0.14885 0">
+          <inertial pos="0 0 0" quat="0.97949 -0.14328 0.0584464 0.12905" mass="2.928" diaginertia="0.0170751 0.0158671 0.0039292" />
+          <joint name="robot/LF_HFE" pos="0 0 0" axis="0 1 0" range="-1.57 1.57" actuatorfrcrange="-189 189" />
+          <geom class="robot/visual" material="robot/leg" mesh="robot/LF_thigh" />
+          <geom name="robot/LF_thigh_collision1" class="robot/collision" size="0.05 0.0375" pos="0 -0.0372125 0" quat="0.707107 0.707107 0 0" type="cylinder" condim="1" solref="0.01" />
+          <geom name="robot/LF_thigh_collision2" class="robot/collision" size="0.16 0.025 0.036" pos="0 0.025 -0.125" quat="0.670882 0 0.741564 0" type="box" condim="1" solref="0.01" />
+          <body name="robot/LF_calf" pos="0 0 -0.25">
+            <inertial pos="0 0 0" quat="0.72638 0.00910285 0.0453111 0.685737" mass="2.6" diaginertia="0.0159549 0.013266 0.00364467" />
+            <joint name="robot/LF_KFE" pos="0 0 0" axis="0 1 0" range="-2.618 -0.873" actuatorfrcrange="-189 189" />
+            <geom class="robot/visual" pos="0 0.05 0" quat="1 0 0 0" material="robot/leg" mesh="robot/LF_calf" />
+            <geom name="robot/LF_calf_collision1" class="robot/collision" size="0.13 0.0115 0.025" pos="0 0.025 -0.125" quat="0.707107 0 0.707107 0" type="box" condim="1" solref="0.01" />
+            <geom name="robot/LF_calf_collision2" class="robot/collision" size="0.066 0.0275" pos="0 0.0275 -0.26" quat="0.707107 0.707107 0 0" type="cylinder" condim="1" solref="0.01" />
+            <body name="robot/LF_FOOT" pos="0 0 -0.25">
+              <inertial pos="0 0.062 0" quat="0.707107 0 0 0.707107" mass="1.6" diaginertia="0.01058 0.00565053 0.00565053" />
+              <joint name="robot/LF_Wheel" pos="0 0 0" axis="0 1 0" actuatorfrcrange="-66 66" />
+              <geom class="robot/visual" size="0.115 0.026" pos="0 0.062 0" quat="0.707107 0.707107 0 0" type="cylinder" material="robot/wheel" />
+              <geom name="robot/LF_foot_collision" class="robot/collision" size="0.115 0.026" pos="0 0.062 0" quat="0.707107 0.707107 0 0" type="cylinder" condim="6" priority="1" friction="0.4 0.005 0.0005" solref="0.01" material="robot/wheel" />
+              <site name="robot/LF" pos="0 0.062 0" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="robot/RH_hip" pos="-0.32392 -0.037129 0.069">
+        <inertial pos="-0.00025738 -0.0801036 0.000157234" quat="0.707107 0 0 0.707107" mass="1.25" diaginertia="0.0015625 0.00136719 0.00136719" />
+        <geom class="robot/visual" material="robot/hip" mesh="robot/RH_hip" />
+        <geom name="robot/RH_hip_collision" class="robot/collision" size="0.05 0.0375" pos="0 -0.0375 0" quat="0.707107 0.707107 0 0" type="cylinder" condim="1" solref="0.01" />
+        <body name="robot/RH_thigh" pos="0 -0.14885 0">
+          <inertial pos="0 0 0" quat="0.97949 -0.14328 0.0584464 0.12905" mass="2.928" diaginertia="0.0170751 0.0158671 0.0039292" />
+          <joint name="robot/RH_HFE" pos="0 0 0" axis="0 1 0" range="-1.57 1.57" actuatorfrcrange="-189 189" />
+          <geom class="robot/visual" material="robot/leg" mesh="robot/RH_thigh" />
+          <geom name="robot/RH_thigh_collision1" class="robot/collision" size="0.05 0.0375" pos="0 0.0372125 0" quat="0.707107 0.707107 0 0" type="cylinder" condim="1" solref="0.01" />
+          <geom name="robot/RH_thigh_collision2" class="robot/collision" size="0.16 0.025 0.036" pos="0 -0.025 -0.125" quat="0.670882 0 0.741564 0" type="box" condim="1" solref="0.01" />
+          <body name="robot/RH_calf" pos="0 0 -0.25">
+            <inertial pos="0 0 0" quat="0.72638 0.00910285 0.0453111 0.685737" mass="2.6" diaginertia="0.0159549 0.013266 0.00364467" />
+            <joint name="robot/RH_KFE" pos="0 0 0" axis="0 1 0" range="0.873 2.618" actuatorfrcrange="-189 189" />
+            <geom class="robot/visual" pos="0 -0.05 0" quat="1 0 0 0" material="robot/leg" mesh="robot/RH_calf" />
+            <geom name="robot/RH_calf_collision1" class="robot/collision" size="0.13 0.0115 0.025" pos="0 -0.025 -0.125" quat="0.707107 0 0.707107 0" type="box" condim="1" solref="0.01" />
+            <geom name="robot/RH_calf_collision2" class="robot/collision" size="0.066 0.0275" pos="0 -0.0275 -0.26" quat="0.707107 0.707107 0 0" type="cylinder" condim="1" solref="0.01" />
+            <body name="robot/RH_FOOT" pos="0 0 -0.25">
+              <inertial pos="0 -0.062 0" quat="0.707107 0 0 0.707107" mass="1.6" diaginertia="0.01058 0.00565053 0.00565053" />
+              <joint name="robot/RH_Wheel" pos="0 0 0" axis="0 1 0" actuatorfrcrange="-66 66" />
+              <geom class="robot/visual" size="0.115 0.026" pos="0 -0.062 0" quat="0.707107 0.707107 0 0" type="cylinder" material="robot/wheel" />
+              <geom name="robot/RH_foot_collision" class="robot/collision" size="0.115 0.026" pos="0 -0.062 0" quat="0.707107 0.707107 0 0" type="cylinder" condim="6" priority="1" friction="0.4 0.005 0.0005" solref="0.01" material="robot/wheel" />
+              <site name="robot/RH" pos="0 -0.062 0" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="robot/LH_hip" pos="-0.32392 0.039271 0.069">
+        <inertial pos="-0.00025738 0.080104 -0.00015723" quat="0.707107 0 0 0.707107" mass="1.25" diaginertia="0.0015625 0.00136719 0.00136719" />
+        <geom class="robot/visual" material="robot/hip" mesh="robot/LH_hip" />
+        <geom name="robot/LH_hip_collision" class="robot/collision" size="0.05 0.0375" pos="0 0.0375 0" quat="0.707107 0.707107 0 0" type="cylinder" condim="1" solref="0.01" />
+        <body name="robot/LH_thigh" pos="0 0.14885 0">
+          <inertial pos="0 0 0" quat="0.97949 -0.14328 0.0584464 0.12905" mass="2.928" diaginertia="0.0170751 0.0158671 0.0039292" />
+          <joint name="robot/LH_HFE" pos="0 0 0" axis="0 1 0" range="-1.57 1.57" actuatorfrcrange="-189 189" />
+          <geom class="robot/visual" material="robot/leg" mesh="robot/LH_thigh" />
+          <geom name="robot/LH_thigh_collision1" class="robot/collision" size="0.05 0.0375" pos="0 -0.0372125 0" quat="0.707107 0.707107 0 0" type="cylinder" condim="1" solref="0.01" />
+          <geom name="robot/LH_thigh_collision2" class="robot/collision" size="0.16 0.025 0.036" pos="0 0.025 -0.125" quat="0.670882 0 0.741564 0" type="box" condim="1" solref="0.01" />
+          <body name="robot/LH_calf" pos="0 0 -0.25">
+            <inertial pos="0 0 0" quat="0.72638 0.00910285 0.0453111 0.685737" mass="2.6" diaginertia="0.0159549 0.013266 0.00364467" />
+            <joint name="robot/LH_KFE" pos="0 0 0" axis="0 1 0" range="0.873 2.618" actuatorfrcrange="-189 189" />
+            <geom class="robot/visual" pos="0 0.05 0" quat="1 0 0 0" material="robot/leg" mesh="robot/LH_calf" />
+            <geom name="robot/LH_calf_collision1" class="robot/collision" size="0.13 0.0115 0.025" pos="0 0.025 -0.125" quat="0.707107 0 0.707107 0" type="box" condim="1" solref="0.01" />
+            <geom name="robot/LH_calf_collision2" class="robot/collision" size="0.066 0.0275" pos="0 0.0275 -0.26" quat="0.707107 0.707107 0 0" type="cylinder" condim="1" solref="0.01" />
+            <body name="robot/LH_FOOT" pos="0 0 -0.25">
+              <inertial pos="0 0.062 0" quat="0.707107 0 0 0.707107" mass="1.6" diaginertia="0.01058 0.00565053 0.00565053" />
+              <joint name="robot/LH_Wheel" pos="0 0 0" axis="0 1 0" actuatorfrcrange="-66 66" />
+              <geom class="robot/visual" size="0.115 0.026" pos="0 0.062 0" quat="0.707107 0.707107 0 0" type="cylinder" material="robot/wheel" />
+              <geom name="robot/LH_foot_collision" class="robot/collision" size="0.115 0.026" pos="0 0.062 0" quat="0.707107 0.707107 0 0" type="cylinder" condim="6" priority="1" friction="0.4 0.005 0.0005" solref="0.01" material="robot/wheel" />
+              <site name="robot/LH" pos="0 0.062 0" />
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <general name="robot/RF_HFE" joint="robot/RF_HFE" ctrllimited="false" ctrlrange="-3.07 3.07" forcelimited="true" forcerange="-150 150" biastype="affine" gainprm="100" biasprm="0 -100 -5" />
+    <general name="robot/RF_KFE" joint="robot/RF_KFE" ctrllimited="false" ctrlrange="-4.118 0.627" forcelimited="true" forcerange="-150 150" biastype="affine" gainprm="100" biasprm="0 -100 -5" />
+    <general name="robot/LF_HFE" joint="robot/LF_HFE" ctrllimited="false" ctrlrange="-3.07 3.07" forcelimited="true" forcerange="-150 150" biastype="affine" gainprm="100" biasprm="0 -100 -5" />
+    <general name="robot/LF_KFE" joint="robot/LF_KFE" ctrllimited="false" ctrlrange="-4.118 0.627" forcelimited="true" forcerange="-150 150" biastype="affine" gainprm="100" biasprm="0 -100 -5" />
+    <general name="robot/RH_HFE" joint="robot/RH_HFE" ctrllimited="false" ctrlrange="-3.07 3.07" forcelimited="true" forcerange="-150 150" biastype="affine" gainprm="100" biasprm="0 -100 -5" />
+    <general name="robot/RH_KFE" joint="robot/RH_KFE" ctrllimited="false" ctrlrange="-0.627 4.118" forcelimited="true" forcerange="-150 150" biastype="affine" gainprm="100" biasprm="0 -100 -5" />
+    <general name="robot/LH_HFE" joint="robot/LH_HFE" ctrllimited="false" ctrlrange="-3.07 3.07" forcelimited="true" forcerange="-150 150" biastype="affine" gainprm="100" biasprm="0 -100 -5" />
+    <general name="robot/LH_KFE" joint="robot/LH_KFE" ctrllimited="false" ctrlrange="-0.627 4.118" forcelimited="true" forcerange="-150 150" biastype="affine" gainprm="100" biasprm="0 -100 -5" />
+    <general name="robot/RF_Wheel" joint="robot/RF_Wheel" ctrllimited="false" forcelimited="true" forcerange="-65 65" biastype="affine" biasprm="0 0 -1" />
+    <general name="robot/LF_Wheel" joint="robot/LF_Wheel" ctrllimited="false" forcelimited="true" forcerange="-65 65" biastype="affine" biasprm="0 0 -1" />
+    <general name="robot/RH_Wheel" joint="robot/RH_Wheel" ctrllimited="false" forcelimited="true" forcerange="-65 65" biastype="affine" biasprm="0 0 -1" />
+    <general name="robot/LH_Wheel" joint="robot/LH_Wheel" ctrllimited="false" forcelimited="true" forcerange="-65 65" biastype="affine" biasprm="0 0 -1" />
+  </actuator>
+  <sensor>
+    <gyro site="robot/imu" name="robot/imu_ang_vel" />
+    <velocimeter site="robot/imu" name="robot/imu_lin_vel" />
+    <accelerometer site="robot/imu" name="robot/imu_lin_acc" />
+    <framezaxis objtype="body" objname="world" reftype="site" refname="robot/imu" name="robot/imu_upvector" />
+    <subtreeangmom body="robot/base" name="robot/root_angmom" />
+  </sensor>
+  <keyframe>
+    <key name="init_state" qpos="0 0 0.47 1 0 0 0 0.72 -1.44 0 0.72 -1.44 0 -0.72 1.44 0 -0.72 1.44 0" ctrl="0.72 -1.44 0.72 -1.44 -0.72 1.44 -0.72 1.44 0 0 0 0" />
+  </keyframe>
+</mujoco>

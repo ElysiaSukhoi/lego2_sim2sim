@@ -1,0 +1,61 @@
+# 本地构建、依赖缓存、下载原包及实验输出
+/build/
+/checks/
+/deps/
+/downloads
+
+# 部署权重与 checkpoint 由 MJLab 原包及校验清单单独管理。
+# 当前 models 内的 v4 ONNX 是指向原始回传文件的链接。
+/models/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.onnx.data
+*.safetensors
+
+# rl_sar 的独立解包运行库；保留 src/ 内的实际 C++ 源码。
+/rl_sar/library/mujoco/
+/rl_sar/library/inference_runtime/
+
+# 固定上游 zoo 原包可恢复其他机器人资产。Lego2 模型及全部网格需跟踪。
+/rl_sar/src/rl_sar_zoo/*
+!/rl_sar/src/rl_sar_zoo/.gitignore
+!/rl_sar/src/rl_sar_zoo/README.md
+!/rl_sar/src/rl_sar_zoo/VERSION
+!/rl_sar/src/rl_sar_zoo/lego2_description/
+
+# 本地临时文件、构建产物及日志
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.cache/
+.venv/
+CMakeFiles/
+CMakeCache.txt
+cmake-build-*/
+*.o
+*.a
+*.so
+*.so.*
+*.dll
+*.dylib
+*.log
+*.log.*
+MUJOCO_LOG.TXT
+*.tar.gz
+*.tgz
+*.zip
+*.deb
+*.mp4
+*.webm
+
+# 本地编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
